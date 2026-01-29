@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft | Контакти</title>
+  <meta name="description" content="Контактна форма + външни линкове (target=_blank)." />
+  <style>
+    :root{
+      --bg1:#070a12; --bg2:#0b1430; --text:#eaf0ff; --muted:#b9c6ffcc;
+      --line:#ffffff1a; --acc:#69ff95; --acc2:#58b9ff; --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0; color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(88,185,255,.25), transparent 60%),
+        radial-gradient(900px 600px at 80% 0%, rgba(105,255,149,.18), transparent 60%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    body::before{
+      content:""; position:fixed; inset:0; pointer-events:none;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 24px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 24px);
+      opacity:.22;
+      mask-image: radial-gradient(circle at 50% 10%, black 0 55%, transparent 72%);
+    }
+
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,10,18,.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar{
+      max-width:1100px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 16px; gap:12px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; text-decoration:none; color:inherit;}
+    .logo{
+      width:42px; height:42px; border-radius:12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(105,255,149,.9), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(88,185,255,.85), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    }
+    .brand h1{font-size:16px; margin:0}
+    .brand p{margin:0; font-size:12px; color:var(--muted)}
+
+    nav ul{list-style:none; margin:0; padding:0; display:flex; gap:10px; flex-wrap:wrap;}
+    nav a{
+      text-decoration:none; color:inherit;
+      padding:10px 12px; border-radius:12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      display:inline-flex; align-items:center; gap:8px; font-size:14px;
+    }
+    nav a:hover{transform: translateY(-1px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22)}
+    nav a.active{
+      background: linear-gradient(90deg, rgba(105,255,149,.18), rgba(88,185,255,.18));
+      border-color: rgba(105,255,149,.35);
+    }
+
+    .wrap{max-width:1100px; margin:0 auto; padding:22px 16px 44px;}
+    .card{
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.14);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      padding: 18px;
+    }
+    .head{
+      display:flex; justify-content:space-between; gap:14px; align-items:flex-start; flex-wrap:wrap;
+      margin-top:22px;
+    }
+    .head h2{margin:0 0 6px; font-size:24px}
+    .head p{margin:0; color:var(--muted); line-height:1.6; max-width: 70ch}
+    .pill{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:10px 12px; border-radius:999px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 13px;
+      width: fit-content;
+    }
+    .pill b{color: var(--text)}
+    .grid{
+      margin-top:14px;
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+      align-items:start;
+    }
+
+    form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:12px;
+      margin-top: 12px;
+    }
+    .full{grid-column: 1 / -1}
+    label{display:block; margin:0 0 6px; font-weight: 700; font-size: 13px}
+    input, textarea{
+      width:100%;
+      padding:12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.22);
+      color: var(--text);
+      outline:none;
+      transition: border-color .15s ease, transform .05s ease, background .15s ease;
+    }
+    input::placeholder, textarea::placeholder{color: rgba(185,198,255,.55)}
+    input:focus, textarea:focus{
+      border-color: rgba(105,255,149,.45);
+      background: rgba(0,0,0,.28);
+    }
+
+    .radios{
+      display:flex; flex-wrap:wrap; gap:10px;
+      padding:10px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(0,0,0,.22);
+    }
+    .radios label{
+      font-weight:600;
+      display:flex; align-items:center; gap:8px;
+      margin:0;
+      cursor:pointer;
+      padding:8px 10px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      transition: transform .12s ease, background .12s ease, border-color .12s ease;
+    }
+    .radios label:hover{transform: translateY(-1px); background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.22)}
+    .radios input{width:auto; padding:0; margin:0}
+
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top: 10px;}
+    button{
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(105,255,149,.40);
+      background: linear-gradient(90deg, rgba(105,255,149,.22), rgba(88,185,255,.22));
+      color: var(--text);
+      font-weight: 800;
+      cursor:pointer;
+      transition: transform .15s ease, filter .15s ease;
+    }
+    button:hover{transform: translateY(-1px); filter: brightness(1.05)}
+    .ghost{
+      text-decoration:none;
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      font-weight: 700;
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .ghost:hover{transform: translateY(-1px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22)}
+
+    .side h3{margin:0 0 10px; font-size:18px}
+    .side p{margin:0 0 12px; color:var(--muted); line-height:1.6}
+    .links{display:flex; flex-direction:column; gap:10px}
+    .ext{
+      text-decoration:none;
+      display:flex; align-items:center; justify-content:space-between;
+      gap:10px;
+      padding:12px 12px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+    }
+    .ext:hover{transform: translateY(-1px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22)}
+    .ext small{color: rgba(185,198,255,.7)}
+    footer{margin-top: 18px; text-align:center; color: rgba(185,198,255,.7); font-size:12px; padding-top: 8px;}
+
+    @media (max-width: 920px){
+      .grid{grid-template-columns:1fr}
+      form{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Minecraft</h1>
+          <p>Мини-сайт (Контакти)</p>
+        </div>
+      </a>
+
+      <nav aria-label="Основна навигация">
+        <ul>
+          <li><a href="index.html">🏠 Начало</a></li>
+          <li><a href="info.html">📌 Информация</a></li>
+          <li><a class="active" href="contact.html">✉️ Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card head">
+      <div>
+        <h2>Контакти / Форма</h2>
+        <p>
+          Това е примерна форма за упражнение (не е нужно да работи). Включва <b>form</b>, <b>input</b>
+          (text, email, radio), <b>textarea</b> и <b>button</b>.
+        </p>
+      </div>
+      <div class="pill">Статус: <b>Demo форма</b> • без backend</div>
+    </section>
+
+    <section class="grid" aria-label="Форма и линкове">
+      <article class="card">
+        <h3 style="margin:0 0 10px;">Изпрати съобщение</h3>
+
+        <form>
+          <div>
+            <label for="name">Име</label>
+            <input id="name" type="text" name="name" placeholder="Напр. Иван Иванов" />
+          </div>
+
+          <div>
+            <label for="email">Имейл</label>
+            <input id="email" type="email" name="email" placeholder="name@example.com" />
+          </div>
+
+          <div class="full">
+            <label>Кой режим харесваш най-много?</label>
+            <div class="radios">
+              <label><input type="radio" name="mode" value="survival" /> Survival</label>
+              <label><input type="radio" name="mode" value="creative" /> Creative</label>
+              <label><input type="radio" name="mode" value="hardcore" /> Hardcore</label>
+            </div>
+          </div>
+
+          <div class="full">
+            <label for="msg">Съобщение</label>
+            <textarea id="msg" name="message" rows="5" placeholder="Напиши какво искаш да кажеш..."></textarea>
+          </div>
+
+          <div class="full btnrow">
+            <button type="submit">Изпрати</button>
+            <a class="ghost" href="index.html">Назад към Начало</a>
+          </div>
+        </form>
+      </article>
+
+      <aside class="card side">
+        <h3>Външни връзки</h3>
+        <p>Линковете се отварят в нов прозорец чрез <b>target="_blank"</b>.</p>
+
+        <div class="links">
+          <a class="ext" href="https://www.minecraft.net/" target="_blank" rel="noopener">
+            <div>
+              <b>Официален сайт</b><br>
+              <small>minecraft.net</small>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+
+          <a class="ext" href="https://minecraft.wiki/" target="_blank" rel="noopener">
+            <div>
+              <b>Minecraft Wiki</b><br>
+              <small>minecraft.wiki</small>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <p style="margin-top:14px; color:var(--muted); font-size:13px; line-height:1.6;">
+          Ако учителят иска „галерия“ вместо контакти — кажи и ще ти направя gallery.html със снимки/картички.
+        </p>
+      </aside>
+    </section>
+
+    <footer>
+      Страница „Контакти“ • Форма + външни линкове (target="_blank")
+    </footer>
+  </main>
+</body>
+</html>

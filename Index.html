@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Minecraft | Начало</title>
+  <meta name="description" content="Мини-сайт за Minecraft: начало, информация и контакти." />
+  <style>
+    :root{
+      --bg1:#070a12; --bg2:#0b1430; --card:#0f1b3c; --card2:#0c1633;
+      --text:#eaf0ff; --muted:#b9c6ffcc; --line:#ffffff1a;
+      --acc:#69ff95; --acc2:#58b9ff; --warn:#ffd86b;
+      --shadow: 0 20px 60px rgba(0,0,0,.45);
+      --radius: 18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, rgba(88,185,255,.25), transparent 60%),
+        radial-gradient(900px 600px at 80% 0%, rgba(105,255,149,.18), transparent 60%),
+        radial-gradient(900px 700px at 50% 110%, rgba(255,216,107,.10), transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    /* Pixel grid overlay (no images needed) */
+    body::before{
+      content:"";
+      position:fixed; inset:0;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.05) 0 1px, transparent 1px 24px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,.04) 0 1px, transparent 1px 24px);
+      opacity:.25;
+      pointer-events:none;
+      mask-image: radial-gradient(circle at 50% 10%, black 0 55%, transparent 72%);
+    }
+
+    a{color:inherit}
+    .wrap{max-width:1100px; margin:0 auto; padding:22px 16px 44px;}
+    header{
+      position:sticky; top:0; z-index:50;
+      backdrop-filter: blur(14px);
+      background: rgba(7,10,18,.55);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar{
+      max-width:1100px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      padding:14px 16px;
+      gap:12px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+      text-decoration:none;
+      min-width: 210px;
+    }
+    .logo{
+      width:42px; height:42px; border-radius:12px;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(105,255,149,.9), transparent 55%),
+        radial-gradient(circle at 70% 70%, rgba(88,185,255,.85), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.10), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.16);
+      box-shadow: 0 12px 30px rgba(0,0,0,.35);
+    }
+    .brand h1{font-size:16px; margin:0; letter-spacing:.3px}
+    .brand p{margin:0; font-size:12px; color:var(--muted)}
+    nav ul{
+      list-style:none; margin:0; padding:0;
+      display:flex; gap:10px; flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    nav a{
+      text-decoration:none;
+      padding:10px 12px;
+      border-radius: 12px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:14px;
+    }
+    nav a:hover{transform: translateY(-1px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22)}
+    nav a.active{
+      background: linear-gradient(90deg, rgba(105,255,149,.18), rgba(88,185,255,.18));
+      border-color: rgba(105,255,149,.35);
+    }
+
+    .hero{
+      margin-top:22px;
+      border-radius: var(--radius);
+      border:1px solid rgba(255,255,255,.14);
+      background:
+        radial-gradient(900px 400px at 20% 10%, rgba(105,255,149,.18), transparent 70%),
+        radial-gradient(800px 420px at 80% 20%, rgba(88,185,255,.18), transparent 65%),
+        linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .hero::after{
+      content:"";
+      position:absolute; inset:-40px -20px auto -20px; height:220px;
+      background: radial-gradient(circle at 30% 20%, rgba(255,255,255,.10), transparent 60%);
+      transform: rotate(-2deg);
+      pointer-events:none;
+      opacity:.8;
+    }
+    .hero-inner{
+      padding:24px;
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap:18px;
+      align-items:stretch;
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: var(--muted);
+      font-size: 13px;
+      width: fit-content;
+    }
+    .dot{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--acc);
+      box-shadow: 0 0 18px rgba(105,255,149,.45);
+    }
+    .hero h2{
+      margin:14px 0 8px;
+      font-size: 40px;
+      line-height:1.05;
+      letter-spacing:.2px;
+    }
+    .hero p{
+      margin:0 0 16px;
+      color: var(--muted);
+      font-size: 16px;
+      line-height:1.6;
+      max-width: 60ch;
+    }
+    .actions{display:flex; gap:10px; flex-wrap:wrap}
+    .btn{
+      text-decoration:none;
+      display:inline-flex; align-items:center; justify-content:center;
+      gap:10px;
+      padding:12px 14px;
+      border-radius: 14px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      transition: transform .15s ease, background .15s ease, border-color .15s ease;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .btn:hover{transform: translateY(-1px); background: rgba(255,255,255,.10); border-color: rgba(255,255,255,.22)}
+    .btn.primary{
+      background: linear-gradient(90deg, rgba(105,255,149,.22), rgba(88,185,255,.22));
+      border-color: rgba(105,255,149,.40);
+    }
+    .panel{
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(180deg, rgba(0,0,0,.20), rgba(0,0,0,.05));
+      padding: 16px;
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:14px;
+    }
+    .mini-title{font-size:14px; letter-spacing:.3px; color:var(--muted); margin:0}
+    .stats{
+      display:grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap:10px;
+    }
+    .stat{
+      padding:12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.05);
+    }
+    .stat b{display:block; font-size:18px}
+    .stat span{color:var(--muted); font-size:12px}
+
+    .grid{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap:14px;
+    }
+    .card{
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.14);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      padding: 16px;
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+      transition: transform .15s ease, border-color .15s ease;
+      position:relative;
+      overflow:hidden;
+    }
+    .card:hover{transform: translateY(-2px); border-color: rgba(105,255,149,.28)}
+    .tag{
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:12px; color:var(--muted);
+      padding:7px 10px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius:999px;
+      background: rgba(255,255,255,.05);
+      width:fit-content;
+    }
+    .tag i{
+      width:10px; height:10px; border-radius:999px;
+      background: var(--acc2);
+      box-shadow: 0 0 14px rgba(88,185,255,.45);
+      display:inline-block;
+    }
+    .card h3{margin:10px 0 6px; font-size:18px}
+    .card p{margin:0; color:var(--muted); line-height:1.6; font-size:14px}
+
+    footer{
+      margin-top: 18px;
+      color: rgba(185,198,255,.7);
+      text-align:center;
+      font-size: 12px;
+      padding: 16px 0 0;
+    }
+
+    @media (max-width: 900px){
+      .hero-inner{grid-template-columns:1fr; }
+      .hero h2{font-size:34px}
+      .grid{grid-template-columns:1fr}
+      .brand{min-width: unset}
+    }
+
+    /* Accessibility */
+    .skip{
+      position:absolute; left:-999px; top:0;
+      background:#000; color:#fff; padding:10px 12px; border-radius:10px;
+      border:1px solid rgba(255,255,255,.2);
+    }
+    .skip:focus{left:14px; top:14px; z-index:100}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#content">Пропусни към съдържанието</a>
+
+  <header>
+    <div class="topbar">
+      <a class="brand" href="index.html">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>Minecraft</h1>
+          <p>Мини-сайт (3 страници)</p>
+        </div>
+      </a>
+
+      <nav aria-label="Основна навигация">
+        <ul>
+          <li><a class="active" href="index.html">🏠 Начало</a></li>
+          <li><a href="info.html">📌 Информация</a></li>
+          <li><a href="contact.html">✉️ Контакти</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="wrap">
+    <section class="hero" aria-label="Начален банер">
+      <div class="hero-inner">
+        <div>
+          <div class="kicker"><span class="dot" aria-hidden="true"></span> Строи. Изследвай. Оцелявай.</div>
+          <h2>Светът от блокове,<br>в който ти решаваш правилата.</h2>
+          <p>
+            Minecraft е „sandbox“ игра, където можеш да строиш каквото си представиш, да изследваш биоми,
+            да събираш ресурси и да оцеляваш срещу мобове. Идеална е както за креативност, така и за логика.
+          </p>
+          <div class="actions">
+            <a class="btn primary" href="info.html">Виж факти + таблица →</a>
+            <a class="btn" href="contact.html">Пиши ми / форма →</a>
+          </div>
+        </div>
+
+        <aside class="panel" aria-label="Бързи данни">
+          <p class="mini-title">Бързи данни</p>
+          <div class="stats">
+            <div class="stat">
+              <b>Режими</b>
+              <span>Survival / Creative / Hardcore</span>
+            </div>
+            <div class="stat">
+              <b>Цел</b>
+              <span>Свобода + прогрес + приключение</span>
+            </div>
+            <div class="stat">
+              <b>Стил</b>
+              <span>Блокове, биоми, crafting</span>
+            </div>
+            <div class="stat">
+              <b>Геймплей</b>
+              <span>Соло или с приятели</span>
+            </div>
+          </div>
+          <div class="tag"><i aria-hidden="true"></i> Всичко е готово — без доп. файлове</div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="grid" aria-label="Ключови секции">
+      <article class="card">
+        <div class="tag"><i aria-hidden="true"></i> Строене</div>
+        <h3>Креативност без лимит</h3>
+        <p>Къщи, градове, замъци, пиксел арт — комбинираш блокове и създаваш собствен стил.</p>
+      </article>
+
+      <article class="card">
+        <div class="tag"><i aria-hidden="true"></i> Оцеляване</div>
+        <h3>Ресурси, храна, броня</h3>
+        <p>Събираш дърво/камък/желязо, правиш инструменти и се пазиш от мобове през нощта.</p>
+      </article>
+
+      <article class="card">
+        <div class="tag"><i aria-hidden="true"></i> Механизми</div>
+        <h3>Redstone логика</h3>
+        <p>Правиш врати, капани, ферми и автоматизации — като LEGO + електроника в игра.</p>
+      </article>
+    </section>
+
+    <footer>
+      © Мини-сайт проект • HTML (index.html / info.html / contact.html)
+    </footer>
+  </main>
+</body>
+</html>
